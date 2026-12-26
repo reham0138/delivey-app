@@ -17,7 +17,7 @@ Team project, forked from reham0138/delivey-app to showcase my part of the work.
 
 **Testing / QA**
 
-- Wrote Jest unit tests for the backend (guards, auth service, users service, seed scripts, upload handling, order search escaping).
+- Wrote Jest unit tests for the backend (auth service, guards, users service, admin service, and user seed scripts).
 - Verified the API against the contract using Swagger and manual requests: status codes, validation errors, suspended-user login, and role permission checks.
 - Ran manual end-to-end test passes for the three roles (customer, restaurant owner, admin) before deployment, using a written checklist.
 - Frontend tests (Vitest) were added during the AI-assisted phase; I reviewed and ran them.
