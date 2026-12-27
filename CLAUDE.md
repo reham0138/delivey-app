@@ -13,8 +13,7 @@ This fork adds structured QA in `qa/`.
 - Do not change an expected result to make a test pass.
 - Do not change app code unless Mahyar asks for a fix.
 - Do not write passwords or tokens in any file.
-- Mahyar writes the requirements and decisions. Review them; do not replace them.
-
+- AI may draft requirements. Mahyar checks every row and makes the final decision.
 ## Conventions
 - IDs: REQ-CAN-01, TC-CAN-01, BUG-01
 - One small branch per result: qa/test-plan, qa/test-cases
