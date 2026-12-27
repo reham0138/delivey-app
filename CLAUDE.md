@@ -6,6 +6,7 @@ This fork adds structured QA in `qa/`.
 ## Before you start
 - Read `qa/docs/STATUS.md` first.
 - Source of truth: `docs/API_CONTRACT.md`. Read only the section you need.
+- For roles, order rules and known gaps, read `qa/docs/PROJECT_OVERVIEW.md`.
 
 ## Rules
 - Do not change `docs/API_CONTRACT.md`. Report a mismatch as a bug.
