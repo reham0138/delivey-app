@@ -7,18 +7,18 @@ Live site: https://delivey-app.onrender.com
 - Corrected the testing section in README
 - Requirements analysis, area 1: order cancellation (reviewed by Mahyar)
 - Requirements analysis, area 2: order status changes (reviewed by Mahyar)
+- Requirements analysis, areas 3 to 6: checkout, auth, permissions, reviews (reviewed by Mahyar). Findings and decisions are in `qa/docs/review-report.md`
 
 ## Now
-Requirements analysis, area 3 of 6: checkout. Not started.
+Test plan. Not started.
 
 ## Next
-1. Other areas: auth, permissions, reviews
-2. Test plan, then 28 test cases
-3. Bug reports, Postman, Playwright, GitHub Actions
+1. Test cases (28 planned)
+2. Bug reports, Postman, Playwright, GitHub Actions
 
 ## Notes for later
 - Test cases: split REQ-STA-03 into skip ahead, go back, same status, and cancelled
-- Checkout area: a client that sends `status` when creating an order gets 400 (line 354)
+- Test cases: split the conditions in REQ-CHK-03, CHK-04, CHK-10, REV-01 and REV-07 into separate test cases
 
 ## Possible bugs
 9 possible bugs, none confirmed on the live site.
