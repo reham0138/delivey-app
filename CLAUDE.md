@@ -14,6 +14,7 @@ This fork adds structured QA in `qa/`.
 - Do not change app code unless Mahyar asks for a fix.
 - Do not write passwords or tokens in any file.
 - AI may draft requirements. Mahyar checks every row and makes the final decision.
+- If a "Why" mentions another part of the system, such as payment or revenue, check it in the contract and cite the line. If you cannot find it, do not write it.
 ## Conventions
 - IDs: REQ-CAN-01, TC-CAN-01, BUG-01
 - One small branch per result: qa/test-plan, qa/test-cases
