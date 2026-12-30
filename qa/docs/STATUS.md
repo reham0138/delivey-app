@@ -1,4 +1,4 @@
-# Status (2026-12-28)
+# Status (2026-12-30)
 
 Branch: qa/test-plan
 Live site: https://delivey-app.onrender.com
@@ -8,13 +8,14 @@ Live site: https://delivey-app.onrender.com
 - Requirements analysis, area 1: order cancellation (reviewed by Mahyar)
 - Requirements analysis, area 2: order status changes (reviewed by Mahyar)
 - Requirements analysis, areas 3 to 6: checkout, auth, permissions, reviews (reviewed by Mahyar). Findings and decisions are in `qa/docs/review-report.md`
+- Test plan: `qa/docs/test-plan.md` (reviewed by Mahyar)
 
 ## Now
-Test plan. Not started.
+Test cases for the High set. Not started.
 
 ## Next
-1. Test cases (28 planned)
-2. Bug reports, Postman, Playwright, GitHub Actions
+1. First manual round of the High set (browser and manual Postman requests), with bug reports (GitHub Issues on this fork): target 2027-01-05
+2. Automated Postman checks, Playwright, GitHub Actions: no date yet
 
 ## Notes for later
 - Test cases: split REQ-STA-03 into skip ahead, go back, same status, and cancelled
