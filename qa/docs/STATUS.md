@@ -1,6 +1,6 @@
-# Status (2026-12-28)
+# Status (2026-12-31)
 
-Branch: qa/test-plan
+Branch: qa/test-cases
 Live site: https://delivey-app.onrender.com
 
 ## Done
@@ -8,17 +8,22 @@ Live site: https://delivey-app.onrender.com
 - Requirements analysis, area 1: order cancellation (reviewed by Mahyar)
 - Requirements analysis, area 2: order status changes (reviewed by Mahyar)
 - Requirements analysis, areas 3 to 6: checkout, auth, permissions, reviews (reviewed by Mahyar). Findings and decisions are in `qa/docs/review-report.md`
+- Test plan: `qa/docs/test-plan.md` (reviewed by Mahyar)
+- Test cases for the High set: `qa/docs/test-cases.md` (79 test cases, checked by the AI reviewer, key sections reviewed by Mahyar). Findings and decisions are in `qa/docs/review-report.md`
 
 ## Now
-Test plan. Not started.
+First manual round of the High set (browser and manual Postman requests). Not started. Begin with the setup steps S1 to S10 in `qa/docs/test-cases.md`. Bugs are reported as GitHub Issues on this fork. Target: 2027-01-05.
+Open points:
+- 3 codes to record during the test, under "Codes to record": TC-PER-08 (Q-09), TC-PER-11 (Q-12), TC-AUT-05.
+- The 3 "Local copy" tests (TC-AUT-01, TC-CHK-13, TC-PER-11) need Mahyar's database check (S11) first. Without it, they are Blocked.
 
 ## Next
-1. Test cases (28 planned)
-2. Bug reports, Postman, Playwright, GitHub Actions
+1. Automated Postman checks, Playwright, GitHub Actions: no date yet
 
 ## Notes for later
-- Test cases: split REQ-STA-03 into skip ahead, go back, same status, and cancelled
-- Test cases: split the conditions in REQ-CHK-03, CHK-04, CHK-10, REV-01 and REV-07 into separate test cases
+- Medium test cases: split REQ-STA-03 into skip ahead, go back, same status, and cancelled
+- Medium test cases: `WELCOME10` (REQ-CHK-07) belongs to the Medium set. It was taken out of TC-CHK-05
+- Medium test cases: split the conditions in REQ-REV-07 into separate test cases (CHK-03, CHK-04, CHK-10 and REV-01 are split in the High set)
 
 ## Possible bugs
 9 possible bugs, none confirmed on the live site.

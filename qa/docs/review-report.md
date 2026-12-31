@@ -22,3 +22,49 @@ Type: **Contract** means a contract line backs the finding. **Opinion** means it
 | 13 | REQ-AUT-08 | **Opinion.** "Use another email" describes the user when the rule works, not the harm when it fails (two accounts with one login). Medium may still be right, but the reason needs rewriting. | 90 | Accept. Rewrite the reason and keep Medium. | Accept |
 | 14 | REQ-PER-08 | **Opinion.** If this breaks, the admin does something not allowed, so the method says High. Otherwise, explain why trusting the admin lowers the risk, and note that as a change to the method. | 411 | Accept High. The method has no exception for trusted roles. | Reject. Medium kept |
 | 15 | Q-10 | **Contract.** Partly answered. The owner is expected to complete the profile before approval (line 297), and no order can reach an unapproved restaurant (line 437). Only menu management before approval is still open. | 297, 437 | Accept. Narrow the question to menu management. | Accept |
+
+## Test plan
+
+Reviewer: requirements-reviewer subagent, 2026-12-29
+Scope: `qa/docs/test-plan.md`, checked against the requirements, Mahyar's decisions and `docs/API_CONTRACT.md`
+Line numbers and counts: the reviewer found every line number the plan cites correct, and the counts correct (34 High, 18 Medium, 3 Low, 55 rows). The plan claims no results and contains no emails, passwords or tokens. I checked the new lines the reviewer quoted (37, 299, 373, 465, 472), and they say what the reviewer says.
+Type: **Contract** means a contract line or the requirements file backs the finding. **Opinion** means it is the reviewer's own judgment.
+The findings are applied, following Mahyar's decisions.
+
+| No. | Section | Finding | Contract line | Your opinion | Mahyar's decision |
+|---|---|---|---|---|---|
+| 1 | 3, 7 | **Contract.** Owner cancel (`POST /restaurant/orders/:id/cancel`) is P2, so it may not be built, but REQ-CAN-05 (High) and REQ-CAN-02 need it. There is no risk for "a High requirement depends on an endpoint that may not be built", and no rule for how to record it. The restaurant-level stats endpoint (line 30) is also missing from Out of scope. | 37, 373, 30 | Accept. This can block the exit criterion "every High test case was run". The plan needs a rule: record it as a bug, or as not tested with a reason. | Partly accept. Out of scope updated. The owner cancel endpoint exists in the code, so that risk is not needed. |
+| 2 | 2 | **Contract.** You decided to test payment status, but the plan covers it with REQ-STA-08 (Medium) and STA-09 (Low). These run only "as time allows". Payment status after a cash order is cancelled (Q-01) is also not mentioned. | 457, 458 | Accept. Your decision says payment status is tested, so these two rows should run with the High set. Or move this to Open questions. | Accept |
+| 3 | 5 | **Contract.** "One test account per role" is not enough. PER-01, STA-06, PER-04, PER-05 and REV-03 need a second customer or a second owner, and AUT-03 needs an account that can be suspended. "One per role" is also not your decision. | 333, 360, 409 | Accept. Without a second account in the same role, 5 High rows cannot be run. Suggest 2 customers, 2 owners, 1 admin, and 1 extra user to suspend. | Accept |
+| 4 | 5, 7 | **Contract.** The fix for the login limit is incomplete. Auth tests call the limited endpoints themselves. The limit is per IP, so manual testing and Postman on one machine share the same 10 calls. Access tokens expire after 15 minutes, and a reused refresh token revokes the session. | 278, 299 | Accept. Space out the Auth tests, and plan for the 15-minute expiry and refresh token rotation in Postman. | Accept |
+| 5 | 7 | **Contract.** Risk 2 says too little about the side effects. Delivered test orders add to the live revenue stats, test reviews change public ratings, and suspend and approve tests change live accounts. | 410, 465, 472, 395 | Accept. Name these effects in the risk so the choice of test accounts and the test restaurant is clear. | Accept |
+| 6 | 7 | **Contract.** Missing risk: some rules have no expected result yet (Q-06, Q-09, Q-12; PER-07 is High), and the same-time actions gap (PROJECT_OVERVIEW gap 5) is not mentioned. | 409, 380, 56 | Accept. A test case needs an expected result before it runs. Add a risk: Mahyar decides the expected result first. | Accept |
+| 7 | 4 | **Opinion.** The "When" column (Postman "after the manual run", Playwright "after Postman") is not your decision. | none | Accept. I added this order myself. Move it to Open questions as a suggestion. | Accept |
+| 8 | 8 | **Opinion.** Deliverables puts bug reports in `qa/docs/`, but Open question 5 still asks where bugs are tracked. | none | Accept. This contradicts the plan itself. Write "see open question 5". | Accept |
+| 9 | 1 | **Contract.** Section 1 lists admin approval as a first priority, but no High requirement covers it. Open question 1 raises this, but Section 1 does not point to it. If the suggestion is accepted, the count becomes 35 High. | 395, 297 | Accept. Add a reference to open question 1 in Section 1, and note the possible count of 35. | Accept |
+| 10 | 1, 5, whole plan | **Opinion.** "Created by the seed (section 10)" means contract section 10, not a plan section. "Find the bugs that cause real harm before anything else" is too general. The plan may be longer than two pages. | 479 | Accept. Fix the reference, remove the sentence, and shorten the plan to two pages. | Accept |
+
+## Test cases
+
+Reviewer: requirements-reviewer subagent (read-only: Read, Grep, Glob), started as a new run, 2026-12-30
+Scope: `qa/docs/test-cases.md` (78 test cases), checked against the requirements, the test plan and `docs/API_CONTRACT.md`
+The reviewer found coverage complete, the TC-CHK-04 and TC-CHK-05 totals correct, and no live test that can damage data we did not create. Two of the reviewer's line numbers were wrong: 516 is 512, and 518 is 514. They are corrected below.
+The findings are applied, following Mahyar's decisions. The file now has 79 test cases.
+
+| No. | Test case | Finding | Contract line | Mahyar's decision |
+|---|---|---|---|---|
+| 1 | TC-CHK-02 | **Contract.** An order created for QA-Customer-B would not show in QA-Customer-A's order count | 332, 354 | Accept. The order count now uses the owner's `GET /restaurant/orders` |
+| 2 | TC-CHK-12, 14 | **Contract.** Subtotal 0 can also cause `MIN_ORDER_NOT_MET` | 439, 79 | Accept. TC-CHK-12 sets `minOrder` to 0 and restores it (line 365). TC-CHK-14 adds a valid second line |
+| 3 | TC-AUT-05 | **Contract.** The contract contradicts itself on refresh after suspension | 284, 300, 86 | Accept. No new tokens are returned. Later decision: the returned code is recorded during the test |
+| 4 | TC-CAN-01 to 04 | **Contract.** Owner cancel is P2 and may not be built | 37 | Accept as a guard only. If TC-CAN-01 fails because the endpoint is missing, TC-CAN-02 to 04 are Blocked |
+| 5 | TC-PER-12 | **Contract.** The public list cannot show a meal without an active restaurant | 321, 402 | Accept. Check with `GET /admin/menu-items` |
+| 6 | TC-PER-14 | **Contract.** The Restaurants page adds its own parameters | 514, 312, 321 | Accept. Added TC-PER-17 (Postman, no parameters) |
+| 7 | Setup, run order | **Contract** and **Opinion.** Most test data had no setup step. QA-Restaurant-B was never approved | 297 | Accept. Added "Setup and run order" (S1 to S11) |
+| 8 | TC-REV-04, 05, 08 | **Contract.** An earlier wrong review causes 409 or false preconditions | 462, 336 | Accept. Added a `reviews/mine` check and Blocked rules |
+| 9 | TC-PER-11 | **Contract.** Wrong line for the 200 result, and no recovery step | 301, 287, 479 | Accept. Lines fixed. Correction: the suggested "reseed" does not work alone, because running the seed again does not reactivate an existing admin. Recovery is a new, empty local test database, then the seed. The S11 database check (local `MONGODB_URI` points to a separate test database, never the live one) is now a precondition |
+| 10 | Tokens, TC-AUT-04, 07, 08 | **Contract.** Tokens expire after 15 minutes, and TC-AUT-08 revokes QA-Customer-B's session | 299, 84 | Accept. Refresh rule added, QA-Customer-B logs in again |
+| 11 | TC-CHK-05 | **Opinion.** `WELCOME10` is a separate Medium rule (REQ-CHK-07) | 431 | Accept. Tip only, `total` 33.38. `WELCOME10` moves to the Medium set |
+| 12 | TC-PER-03, 07, 08 | **Opinion.** No cleanup if the rule fails | none | Accept. Cleanup steps added |
+| 13 | TC-CHK-06, 07 | **Opinion.** The other flag is not checked | 437 | Accept. Step 1 checks both flags |
+| 14 | Several | **Opinion.** Undefined terms: order number, public pages, ids, logout | 512 | Accept. Defined under "Terms used in the tables" and "Browser pages" |
+| 15 | Checkout note | **Opinion.** The note said the browser cannot place an order | 331 | Accept. The note now explains why Postman is used |

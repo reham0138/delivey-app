@@ -111,6 +111,7 @@ Status: drafted with AI, checked by an AI reviewer, then reviewed by Mahyar on 2
 | REQ-PER-07 | The admin cannot suspend an admin account, including their own | 409 | High | Without this rule, the admin could lock everyone out of the admin tools |
 | REQ-PER-08 | The admin can change only a meal's availability, not its content | 411 | Medium | Exception to the method: if this rule fails, the admin does something not allowed, which is usually High. It stays Medium because the admin is trusted, and the owner can correct the meal content, which belongs to the owner (line 411) |
 | REQ-PER-09 | Every other owner endpoint also requires role `restaurant`. Other roles get 403 `FORBIDDEN` (order status is already REQ-STA-07) | 360, 87 | High | Without this rule, a customer could change a restaurant's profile or menu |
+| REQ-PER-10 | After the admin approves a restaurant (`PATCH /admin/restaurants/:id/status` with `isActive: true`), the restaurant and its meals appear in the public lists | 395, 321, 312 | High | Without this rule, an approved restaurant stays hidden from customers, so the restaurant journey cannot finish |
 
 ### Questions
 | ID | Question | Assumption |
