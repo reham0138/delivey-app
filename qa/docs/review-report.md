@@ -43,3 +43,28 @@ The findings are applied, following Mahyar's decisions.
 | 8 | 8 | **Opinion.** Deliverables puts bug reports in `qa/docs/`, but Open question 5 still asks where bugs are tracked. | none | Accept. This contradicts the plan itself. Write "see open question 5". | Accept |
 | 9 | 1 | **Contract.** Section 1 lists admin approval as a first priority, but no High requirement covers it. Open question 1 raises this, but Section 1 does not point to it. If the suggestion is accepted, the count becomes 35 High. | 395, 297 | Accept. Add a reference to open question 1 in Section 1, and note the possible count of 35. | Accept |
 | 10 | 1, 5, whole plan | **Opinion.** "Created by the seed (section 10)" means contract section 10, not a plan section. "Find the bugs that cause real harm before anything else" is too general. The plan may be longer than two pages. | 479 | Accept. Fix the reference, remove the sentence, and shorten the plan to two pages. | Accept |
+
+## Test cases
+
+Reviewer: requirements-reviewer subagent (read-only: Read, Grep, Glob), started as a new run, 2026-12-30
+Scope: `qa/docs/test-cases.md` (78 test cases), checked against the requirements, the test plan and `docs/API_CONTRACT.md`
+The reviewer found coverage complete, the TC-CHK-04 and TC-CHK-05 totals correct, and no live test that can damage data we did not create. Two of the reviewer's line numbers were wrong: 516 is 512, and 518 is 514. They are corrected below.
+The findings are applied, following Mahyar's decisions. The file now has 79 test cases.
+
+| No. | Test case | Finding | Contract line | Mahyar's decision |
+|---|---|---|---|---|
+| 1 | TC-CHK-02 | **Contract.** An order created for QA-Customer-B would not show in QA-Customer-A's order count | 332, 354 | Accept. The order count now uses the owner's `GET /restaurant/orders` |
+| 2 | TC-CHK-12, 14 | **Contract.** Subtotal 0 can also cause `MIN_ORDER_NOT_MET` | 439, 79 | Accept. TC-CHK-12 sets `minOrder` to 0 and restores it (line 365). TC-CHK-14 adds a valid second line |
+| 3 | TC-AUT-05 | **Contract.** The contract contradicts itself on refresh after suspension | 284, 300, 86 | Accept. No new tokens are returned. Later decision: the returned code is recorded during the test |
+| 4 | TC-CAN-01 to 04 | **Contract.** Owner cancel is P2 and may not be built | 37 | Accept as a guard only. If TC-CAN-01 fails because the endpoint is missing, TC-CAN-02 to 04 are Blocked |
+| 5 | TC-PER-12 | **Contract.** The public list cannot show a meal without an active restaurant | 321, 402 | Accept. Check with `GET /admin/menu-items` |
+| 6 | TC-PER-14 | **Contract.** The Restaurants page adds its own parameters | 514, 312, 321 | Accept. Added TC-PER-17 (Postman, no parameters) |
+| 7 | Setup, run order | **Contract** and **Opinion.** Most test data had no setup step. QA-Restaurant-B was never approved | 297 | Accept. Added "Setup and run order" (S1 to S11) |
+| 8 | TC-REV-04, 05, 08 | **Contract.** An earlier wrong review causes 409 or false preconditions | 462, 336 | Accept. Added a `reviews/mine` check and Blocked rules |
+| 9 | TC-PER-11 | **Contract.** Wrong line for the 200 result, and no recovery step | 301, 287, 479 | Accept. Lines fixed. Correction: the suggested "reseed" does not work alone, because running the seed again does not reactivate an existing admin. Recovery is a new, empty local test database, then the seed. The S11 database check (local `MONGODB_URI` points to a separate test database, never the live one) is now a precondition |
+| 10 | Tokens, TC-AUT-04, 07, 08 | **Contract.** Tokens expire after 15 minutes, and TC-AUT-08 revokes QA-Customer-B's session | 299, 84 | Accept. Refresh rule added, QA-Customer-B logs in again |
+| 11 | TC-CHK-05 | **Opinion.** `WELCOME10` is a separate Medium rule (REQ-CHK-07) | 431 | Accept. Tip only, `total` 33.38. `WELCOME10` moves to the Medium set |
+| 12 | TC-PER-03, 07, 08 | **Opinion.** No cleanup if the rule fails | none | Accept. Cleanup steps added |
+| 13 | TC-CHK-06, 07 | **Opinion.** The other flag is not checked | 437 | Accept. Step 1 checks both flags |
+| 14 | Several | **Opinion.** Undefined terms: order number, public pages, ids, logout | 512 | Accept. Defined under "Terms used in the tables" and "Browser pages" |
+| 15 | Checkout note | **Opinion.** The note said the browser cannot place an order | 331 | Accept. The note now explains why Postman is used |
